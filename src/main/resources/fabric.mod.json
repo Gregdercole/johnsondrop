@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "johnsondrop",
+  "version": "${version}",
+  "name": "Johnson Drop",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.johnsondrop.JohnsonDrop"] },
+  "mixins": ["johnsondrop.mixins.json"],
+  "depends": { "minecraft": "~1.21.1", "fabricloader": "*", "fabric-api": "*" }
+}
