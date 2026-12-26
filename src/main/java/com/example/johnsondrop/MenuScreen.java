@@ -2,6 +2,7 @@ package com.example.johnsondrop;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import java.util.*;
 import java.util.function.*;
@@ -63,7 +64,7 @@ public class MenuScreen extends Screen {
             g.fill(r - 84, y + 8, r - 4, y + 10, 0xFF44445A);
             g.fill(r - 84, y + 8, knob, y + 10, ACCENT);
             g.fill(knob - 2, y + 4, knob + 2, y + 14, 0xFFFFFFFF);
-            g.drawString(font, String.format("%.1fx", get.get()), r - 112, y + 5, 0xAAAAAA);
+            g.drawString(font, String.format("%.1fx", get.get()), r - 112, y + 5, 0xFFAAAAAA);
         }, mx -> {
             double part = Math.max(0, Math.min(1, (mx - (left + W - 8 - 84)) / 80));
             set.accept((float) (min + part * (max - min)));
@@ -76,7 +77,7 @@ public class MenuScreen extends Screen {
                 int x = r - 100 + i * 12;
                 if (Config.c.color == COLORS[i]) g.fill(x - 1, y + 3, x + 11, y + 15, 0xFFFFFFFF);
                 g.fill(x, y + 4, x + 10, y + 14, 0xFF000000 | COLORS[i]);
-                if (Config.c.color == COLORS[i]) g.renderOutline(x, y + 4, 10, 10, 0xFF000000);
+                if (Config.c.color == COLORS[i]) outline(g, x, y + 4, 10, 10, 0xFF000000);
             }
         }, mx -> {
             int i = (int) Math.floor((mx - (left + W - 8 - 100)) / 12);
@@ -87,7 +88,7 @@ public class MenuScreen extends Screen {
     private void chooser(String label, Set<String> items) {
         rows.add(new Row(label, (g, r, y) -> {
             String text = items.size() + "  Auswählen >";
-            g.drawString(font, text, r - 6 - font.width(text), y + 5, 0xC4B5FD);
+            g.drawString(font, text, r - 6 - font.width(text), y + 5, 0xFFC4B5FD);
         }, mx -> minecraft.setScreen(new ChooseScreen(this, items))));
     }
 
@@ -95,31 +96,32 @@ public class MenuScreen extends Screen {
     public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
         super.renderBackground(g, mx, my, delta);
         g.fill(left, top, left + W, top + H, 0xF0141420);
-        g.renderOutline(left - 1, top - 1, W + 2, H + 2, ACCENT);
+        outline(g, left - 1, top - 1, W + 2, H + 2, ACCENT);
         g.fill(left, top, left + 90, top + H, 0xFF1D1D2E);
     }
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
-        g.drawString(font, "JOHNSON DROP", left + 8, top + 10, 0xC4B5FD);
+        g.drawString(font, "JOHNSON DROP", left + 8, top + 10, 0xFFC4B5FD);
         String[] tabs = {"Item-Highlight", "Drop-Schutz"};
         for (int i = 0; i < tabs.length; i++) {
             if (i == tab) g.fill(left + 4, top + 30 + i * 20, left + 86, top + 46 + i * 20, 0xFF3B2F66);
-            g.drawString(font, tabs[i], left + 10, top + 34 + i * 20, 0xFFFFFF);
+            g.drawString(font, tabs[i], left + 10, top + 34 + i * 20, 0xFFFFFFFF);
         }
-        g.drawString(font, tabs[tab], left + 98, top + 10, 0xFFFFFF);
+        g.drawString(font, tabs[tab], left + 98, top + 10, 0xFFFFFFFF);
         for (int i = 0; i < rows.size(); i++) {
             int y = top + 28 + i * 21, x = left + 96, r = left + W - 8;
             boolean over = mx >= x && mx < r && my >= y && my < y + 19;
             g.fill(x, y, r, y + 19, over ? 0xFF2C2C44 : 0xFF222235);
-            g.drawString(font, rows.get(i).label(), x + 6, y + 5, 0xFFFFFF);
+            g.drawString(font, rows.get(i).label(), x + 6, y + 5, 0xFFFFFFFF);
             rows.get(i).draw().draw(g, r, y);
         }
     }
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mx = event.x(), my = event.y();
         for (int i = 0; i < 2; i++) {
             if (mx >= left && mx < left + 90 && my >= top + 30 + i * 20 && my < top + 46 + i * 20) {
                 tab = i;
@@ -135,7 +137,14 @@ public class MenuScreen extends Screen {
                 return true;
             }
         }
-        return super.mouseClicked(mx, my, button);
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    static void outline(GuiGraphics g, int x, int y, int w, int h, int color) {
+        g.fill(x, y, x + w, y + 1, color);
+        g.fill(x, y + h - 1, x + w, y + h, color);
+        g.fill(x, y + 1, x + 1, y + h - 1, color);
+        g.fill(x + w - 1, y + 1, x + w, y + h - 1, color);
     }
 
     @Override

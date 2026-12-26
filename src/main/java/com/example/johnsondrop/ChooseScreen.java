@@ -4,6 +4,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -44,7 +45,7 @@ public class ChooseScreen extends Screen {
         shown.clear();
         for (Item item : BuiltInRegistries.ITEM) {
             if (item == Items.AIR) continue;
-            String name = item.getDescription().getString().toLowerCase(Locale.ROOT);
+            String name = new ItemStack(item).getHoverName().getString().toLowerCase(Locale.ROOT);
             if (name.contains(t) || BuiltInRegistries.ITEM.getKey(item).toString().contains(t)) shown.add(item);
         }
         scroll = 0;
@@ -54,13 +55,13 @@ public class ChooseScreen extends Screen {
     public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
         super.renderBackground(g, mx, my, delta);
         g.fill(left, top, left + 316, top + 220, 0xF0141420);
-        g.renderOutline(left - 1, top - 1, 318, 222, 0xFF8B5CF6);
+        MenuScreen.outline(g, left - 1, top - 1, 318, 222, 0xFF8B5CF6);
     }
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
-        g.drawString(font, "Items auswählen (" + chosen.size() + ")", left + 8, top + 8, 0xFFFFFF);
+        g.drawString(font, "Items auswählen (" + chosen.size() + ")", left + 8, top + 8, 0xFFFFFFFF);
         Item hovered = null;
         for (int i = 0; i < COLS * ROWS && scroll * COLS + i < shown.size(); i++) {
             Item item = shown.get(scroll * COLS + i);
@@ -71,11 +72,12 @@ public class ChooseScreen extends Screen {
             g.renderItem(new ItemStack(item), x + 2, y + 2);
             if (over) hovered = item;
         }
-        if (hovered != null) g.renderTooltip(font, hovered.getDescription(), mx, my);
+        if (hovered != null) g.setTooltipForNextFrame(font, new ItemStack(hovered).getHoverName(), mx, my);
     }
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mx = event.x(), my = event.y();
         int col = (int) Math.floor((mx - left - 8) / CELL), row = (int) Math.floor((my - top - 46) / CELL);
         int index = (scroll + row) * COLS + col;
         if (col >= 0 && col < COLS && row >= 0 && row < ROWS && index < shown.size()) {
@@ -84,7 +86,7 @@ public class ChooseScreen extends Screen {
             Config.save();
             return true;
         }
-        return super.mouseClicked(mx, my, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
