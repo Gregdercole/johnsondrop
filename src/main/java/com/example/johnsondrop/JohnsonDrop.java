@@ -11,6 +11,11 @@ public class JohnsonDrop implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Config.load();
+        // Das alte Trank-Alarm-Menü wird durch das gemeinsame Menü ersetzt
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            if (mc.screen != null && mc.screen.getClass().getName().equals("trankalarm.MenuScreen"))
+                mc.setScreen(new MenuScreen());
+        });
         KeyMapping key = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "Item-Menü öffnen", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, KeyMapping.Category.MISC));
         KeyMapping toggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
@@ -24,7 +29,7 @@ public class JohnsonDrop implements ClientModInitializer {
             }
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-            while (key.consumeClick()) mc.setScreen(new HubScreen(null));
+            while (key.consumeClick()) mc.setScreen(new MenuScreen());
         });
     }
 }

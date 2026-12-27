@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "johnsondrop",
   "version": "${version}",
-  "name": "xhuzzler x Johnson",
+  "name": "Configs",
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -20,7 +20,7 @@
     "fabricloader": "*",
     "fabric-api": "*"
   },
-  "description": "Item-Highlight und Drop-Schutz",
+  "description": "Trank-Alarm und Johnson Drop in einem Menü",
   "jars": [
     {
       "file": "META-INF/jars/trankalarm-1.3.0.jar"
