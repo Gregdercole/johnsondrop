@@ -54,8 +54,8 @@ public class ChooseScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
         super.renderBackground(g, mx, my, delta);
-        g.fill(left, top, left + 316, top + 220, 0xF0141420);
-        MenuScreen.outline(g, left - 1, top - 1, 318, 222, 0xFF8B5CF6);
+        g.fill(left, top, left + 316, top + 220, 0xF0000000 | Config.c.bgTop);
+        MenuScreen.outline(g, left - 1, top - 1, 318, 222, MenuScreen.accent());
     }
 
     @Override

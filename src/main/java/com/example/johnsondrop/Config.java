@@ -24,7 +24,11 @@ public class Config {
     public Set<Integer> lockedSlots = new HashSet<>();
     // Design
     public int accent = 0x8B5CF6;
-    public float panelOpacity = 0.95f;
+    public float panelOpacity = 0.95f, rowOpacity = 1f, radius = 4f, rowHeight = 24f, shadowSize = 5f,
+            borderSize = 1f, dim = 0.2f, snowAmount = 40f;
+    public int bgTop = 0x181826, bgBottom = 0x0E0E16, sideColor = 0x12121E, rowColor = 0x1E1E30, textColor = 0xFFFFFF;
+    public boolean border = true, shadow = true, menuRainbow = false, anim = true, snow = false,
+            textShadow = true, sideRight = false, topLine = true;
 
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("johnsondrop.json");
     public static Config c = new Config();
