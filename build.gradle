@@ -47,3 +47,5 @@ java {
 
 repositories { maven { url = "https://maven.terraformersmc.com/" } }
 dependencies { modCompileOnly "com.terraformersmc:modmenu:17.0.0-beta.2" }
+
+processResources { from("libs") { include "*.jar"; into "META-INF/jars" } }

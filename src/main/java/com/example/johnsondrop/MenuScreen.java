@@ -9,7 +9,7 @@ import java.util.function.*;
 
 public class MenuScreen extends Screen {
     private static final int W = 380, H = 236, SIDE = 100, VIEW = 192;
-    private static final String[] TABS = {"Highlight", "Drop-Schutz", "Extra", "Design"};
+    private static final String[] TABS = {"Highlight", "Drop-Schutz", "Design"};
     private static final int[] ACCENTS = {0x8B5CF6, 0x3B82F6, 0x06B6D4, 0x22C55E, 0xF59E0B, 0xEF4444, 0xEC4899};
 
     private interface Draw { void draw(GuiGraphics g, int right, int y); }
@@ -101,10 +101,6 @@ public class MenuScreen extends Screen {
             toggle("Drop-Schutz", () -> c.protect, v -> c.protect = v);
             chooser("Items auswählen", c.protItems);
             slots();
-        } else if (tab == 2) {
-            toggle("Extra-Highlight", () -> c.extra, v -> c.extra = v);
-            chooser("Items auswählen", c.extraItems);
-            colors("Hintergrund", () -> c.extraColor, v -> c.extraColor = v, ACCENTS);
         } else {
             button("Lila Nacht", () -> theme(0x181826, 0x0E0E16, 0x12121E, 0x1E1E30, 0xFFFFFF, 0x8B5CF6));
             button("Ozean", () -> theme(0x0F2538, 0x07131F, 0x0A1B2A, 0x143048, 0xE0F7FF, 0x06B6D4));

@@ -24,7 +24,7 @@ public class JohnsonDrop implements ClientModInitializer {
             }
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-            while (key.consumeClick()) mc.setScreen(new MenuScreen());
+            while (key.consumeClick()) mc.setScreen(new HubScreen(null));
         });
     }
 }
