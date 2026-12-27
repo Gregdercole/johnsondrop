@@ -14,6 +14,10 @@ public class SlotMixin {
     @Inject(method = "renderSlot", at = @At("HEAD"))
     private void johnsondrop$before(GuiGraphics g, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
         g.pose().pushMatrix();
+        if (Config.extraOn(slot.getItem())) {
+            Config.extraSlot(g, slot.x, slot.y);
+            return;
+        }
         if (!Config.c.inventory || !Config.highlighted(slot.getItem())) return;
         Config.slot(g, slot.x, slot.y);
         float s = Config.c.inventorySize;

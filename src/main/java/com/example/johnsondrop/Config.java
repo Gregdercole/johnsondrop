@@ -14,6 +14,10 @@ public class Config {
     public int color = 0xFF2020;
     public Set<String> hlItems = new HashSet<>();
     public boolean enabled = true;
+    public boolean extra = true, extraBorder = true;
+    public int extraColor = 0x22C55E;
+    public float extraOpacity = 0.6f;
+    public Set<String> extraItems = new HashSet<>();
     public boolean throughWalls = false, rainbow = false, pulse = false, invBorder = true, hotbar = true;
     public float distance = 32f, invOpacity = 0.6f, rainbowSpeed = 1f;
     // Drop-Schutz
@@ -50,6 +54,15 @@ public class Config {
         if (!c.rainbow) return c.color & 0xFFFFFF;
         float hue = (System.currentTimeMillis() % 100000) / 4000f * c.rainbowSpeed;
         return java.awt.Color.HSBtoRGB(hue, 0.85f, 1f) & 0xFFFFFF;
+    }
+
+    public static boolean extraOn(ItemStack s) {
+        return c.enabled && c.extra && !s.isEmpty() && c.extraItems.contains(id(s));
+    }
+
+    public static void extraSlot(net.minecraft.client.gui.GuiGraphics g, int x, int y) {
+        g.fill(x, y, x + 16, y + 16, (int) (c.extraOpacity * 255) << 24 | c.extraColor);
+        if (c.extraBorder) MenuScreen.outline(g, x, y, 16, 16, 0xFF000000 | c.extraColor);
     }
 
     public static void slot(net.minecraft.client.gui.GuiGraphics g, int x, int y) {

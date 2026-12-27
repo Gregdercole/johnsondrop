@@ -9,7 +9,7 @@ import java.util.function.*;
 
 public class MenuScreen extends Screen {
     private static final int W = 380, H = 236, SIDE = 100, VIEW = 192;
-    private static final String[] TABS = {"Highlight", "Inventar", "Drop-Schutz", "Design"};
+    private static final String[] TABS = {"Highlight", "Drop-Schutz", "Extra", "Design"};
     private static final int[] ACCENTS = {0x8B5CF6, 0x3B82F6, 0x06B6D4, 0x22C55E, 0xF59E0B, 0xEF4444, 0xEC4899};
 
     private interface Draw { void draw(GuiGraphics g, int right, int y); }
@@ -92,74 +92,27 @@ public class MenuScreen extends Screen {
         Config c = Config.c;
         if (tab == 0) {
             toggle("Mod an (Taste J)", () -> c.enabled, v -> c.enabled = v);
-            toggle("Aktiviert", () -> c.highlight, v -> c.highlight = v);
-            chooser("Ausgewählte Items", c.hlItems);
-            toggle("Alle verzauberten", () -> c.hlEnchanted, v -> c.hlEnchanted = v);
-            toggle("Jedes Item", () -> c.hlEvery, v -> c.hlEvery = v);
+            toggle("Highlight", () -> c.highlight, v -> c.highlight = v);
+            chooser("Items auswählen", c.hlItems);
             slider("Größe am Boden", 1f, 3.5f, () -> c.size, v -> c.size = v);
             toggle("Leuchtender Rand", () -> c.outline, v -> c.outline = v);
-            toggle("Rand durch Wände", () -> c.throughWalls, v -> c.throughWalls = v);
-            slider("Reichweite (Blöcke)", 8f, 64f, () -> c.distance, v -> c.distance = v);
             colors("Farbe", () -> c.color, v -> c.color = v, new int[]{0xFF2020, 0xFF8800, 0xFFEA00, 0x39FF14, 0x00E5FF, 0x2979FF, 0xD500F9, 0xFFFFFF});
-            channel("Rot", 16);
-            channel("Grün", 8);
-            channel("Blau", 0);
-            toggle("Regenbogen", () -> c.rainbow, v -> c.rainbow = v);
-            slider("Regenbogen-Tempo", 0.2f, 4f, () -> c.rainbowSpeed, v -> c.rainbowSpeed = v);
         } else if (tab == 1) {
-            toggle("Im Inventar", () -> c.inventory, v -> c.inventory = v);
-            toggle("In der Hotbar", () -> c.hotbar, v -> c.hotbar = v);
-            slider("Größe im Inventar", 1f, 1.5f, () -> c.inventorySize, v -> c.inventorySize = v);
-            slider("Deckkraft", 0.1f, 1f, () -> c.invOpacity, v -> c.invOpacity = v);
-            toggle("Rahmen", () -> c.invBorder, v -> c.invBorder = v);
-            toggle("Pulsieren", () -> c.pulse, v -> c.pulse = v);
-        } else if (tab == 2) {
-            toggle("Aktiviert", () -> c.protect, v -> c.protect = v);
-            chooser("Geschützte Items", c.protItems);
-            toggle("Alle verzauberten", () -> c.protEnchanted, v -> c.protEnchanted = v);
-            toggle("Alle umbenannten", () -> c.protNamed, v -> c.protNamed = v);
+            toggle("Drop-Schutz", () -> c.protect, v -> c.protect = v);
+            chooser("Items auswählen", c.protItems);
             slots();
-            toggle("Auch im Inventar", () -> c.inInventories, v -> c.inInventories = v);
-            toggle("Zweimal Q droppt doch", () -> c.pressTwice, v -> c.pressTwice = v);
-            slider("Zeit für 2. Q (Sek.)", 0.5f, 3f, () -> c.window, v -> c.window = v);
-            toggle("Meldung", () -> c.message, v -> c.message = v);
-            toggle("Warnton", () -> c.sound, v -> c.sound = v);
+        } else if (tab == 2) {
+            toggle("Extra-Highlight", () -> c.extra, v -> c.extra = v);
+            chooser("Items auswählen", c.extraItems);
+            colors("Hintergrund", () -> c.extraColor, v -> c.extraColor = v, ACCENTS);
         } else {
-            header("Vorlagen");
             button("Lila Nacht", () -> theme(0x181826, 0x0E0E16, 0x12121E, 0x1E1E30, 0xFFFFFF, 0x8B5CF6));
             button("Ozean", () -> theme(0x0F2538, 0x07131F, 0x0A1B2A, 0x143048, 0xE0F7FF, 0x06B6D4));
             button("Lava", () -> theme(0x2A1210, 0x140807, 0x200D0B, 0x3A1A16, 0xFFF0E8, 0xF97316));
             button("Matrix", () -> theme(0x061206, 0x000000, 0x031003, 0x0C200C, 0x66FF66, 0x22C55E));
             button("Hell", () -> theme(0xF4F4F8, 0xDCDCE6, 0xE8E8F0, 0xFFFFFF, 0x202030, 0x3B82F6));
-            header("Akzent");
             colors("Akzentfarbe", () -> c.accent, v -> c.accent = v, ACCENTS);
-            rgb("Akzent", () -> c.accent, v -> c.accent = v);
-            toggle("Regenbogen-Menü", () -> c.menuRainbow, v -> c.menuRainbow = v);
-            header("Form");
-            slider("Runde Ecken", 0f, 10f, () -> c.radius, v -> c.radius = v);
-            slider("Zeilenhöhe", 24f, 32f, () -> c.rowHeight, v -> c.rowHeight = v);
-            toggle("Leiste rechts", () -> c.sideRight, v -> c.sideRight = v);
-            toggle("Linie oben", () -> c.topLine, v -> c.topLine = v);
-            toggle("Rahmen", () -> c.border, v -> c.border = v);
-            slider("Rahmendicke", 1f, 4f, () -> c.borderSize, v -> c.borderSize = v);
-            toggle("Schatten", () -> c.shadow, v -> c.shadow = v);
-            slider("Schattengröße", 2f, 12f, () -> c.shadowSize, v -> c.shadowSize = v);
-            header("Effekte");
-            toggle("Öffnen-Animation", () -> c.anim, v -> c.anim = v);
-            toggle("Schnee", () -> c.snow, v -> c.snow = v);
-            slider("Schneemenge", 10f, 150f, () -> c.snowAmount, v -> c.snowAmount = v);
-            slider("Hintergrund abdunkeln", 0f, 0.8f, () -> c.dim, v -> c.dim = v);
-            slider("Menü-Deckkraft", 0.3f, 1f, () -> c.panelOpacity, v -> c.panelOpacity = v);
-            slider("Zeilen-Deckkraft", 0.2f, 1f, () -> c.rowOpacity, v -> c.rowOpacity = v);
-            header("Eigene Farben");
-            rgb("Oben", () -> c.bgTop, v -> c.bgTop = v);
-            rgb("Unten", () -> c.bgBottom, v -> c.bgBottom = v);
-            rgb("Leiste", () -> c.sideColor, v -> c.sideColor = v);
-            rgb("Zeile", () -> c.rowColor, v -> c.rowColor = v);
-            rgb("Text", () -> c.textColor, v -> c.textColor = v);
-            toggle("Textschatten", () -> c.textShadow, v -> c.textShadow = v);
-            rows.add(new Row("Alles zurücksetzen", (g, r, y) -> g.drawString(font, "Klick", r - 36, y + 7, 0xFFFF6666),
-                    mx -> { Config.c = new Config(); build(); }, false));
+            button("Alles zurücksetzen", () -> { Config.c = new Config(); build(); });
         }
     }
 
@@ -252,8 +205,7 @@ public class MenuScreen extends Screen {
         }
         round(g, left, top, left + W, top + H, argb(a, c.bgTop));
         int inset = Math.round(c.radius);
-        g.fillGradient(left, top + inset, left + W, top + H - inset, argb(a, c.bgTop), argb(a, c.bgBottom));
-        g.fill(side(), top + inset, side() + SIDE, top + H - inset, argb(a, c.sideColor));
+        g.fill(side() + (c.sideRight ? 0 : SIDE - 1), top + inset, side() + (c.sideRight ? 1 : SIDE), top + H - inset, 0x30FFFFFF);
         if (c.topLine) g.fill(left + inset, top, left + W - inset, top + 2, accent());
         g.pose().popMatrix();
     }
