@@ -4,7 +4,21 @@
   "version": "${version}",
   "name": "Johnson Drop",
   "environment": "client",
-  "entrypoints": { "client": ["com.example.johnsondrop.JohnsonDrop"] },
-  "mixins": ["johnsondrop.mixins.json"],
-  "depends": { "minecraft": "~1.21.11", "fabricloader": "*", "fabric-api": "*" }
+  "entrypoints": {
+    "client": [
+      "com.example.johnsondrop.JohnsonDrop"
+    ],
+    "modmenu": [
+      "com.example.johnsondrop.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "johnsondrop.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "~1.21.11",
+    "fabricloader": "*",
+    "fabric-api": "*"
+  },
+  "description": "Item-Highlight und Drop-Schutz"
 }

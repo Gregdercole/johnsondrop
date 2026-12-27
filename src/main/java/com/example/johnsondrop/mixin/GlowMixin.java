@@ -14,7 +14,10 @@ public class GlowMixin {
     @Inject(method = "shouldEntityAppearGlowing", at = @At("HEAD"), cancellable = true)
     private void johnsondrop$glow(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         if (entity instanceof ItemEntity item) {
-            if (Config.c.outline && Config.highlighted(item.getItem())) cir.setReturnValue(true);
+            var player = Minecraft.getInstance().player;
+            if (player != null && Config.c.outline && Config.highlighted(item.getItem())
+                    && player.distanceTo(item) <= Config.c.distance
+                    && (Config.c.throughWalls || player.hasLineOfSight(item))) cir.setReturnValue(true);
         }
     }
 }

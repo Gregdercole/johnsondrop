@@ -15,7 +15,7 @@ public class SlotMixin {
     private void johnsondrop$before(GuiGraphics g, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
         g.pose().pushMatrix();
         if (!Config.c.inventory || !Config.highlighted(slot.getItem())) return;
-        g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0xA0000000 | Config.c.color);
+        Config.slot(g, slot.x, slot.y);
         float s = Config.c.inventorySize;
         g.pose().translate(slot.x + 8, slot.y + 8);
         g.pose().scale(s, s);

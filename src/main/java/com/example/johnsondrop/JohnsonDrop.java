@@ -13,6 +13,16 @@ public class JohnsonDrop implements ClientModInitializer {
         Config.load();
         KeyMapping key = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "Item-Menü öffnen", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, KeyMapping.Category.MISC));
+        KeyMapping toggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "Johnson Drop an/aus", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, KeyMapping.Category.MISC));
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            while (toggle.consumeClick()) {
+                Config.c.enabled = !Config.c.enabled;
+                Config.save();
+                if (mc.player != null) mc.player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                        "Johnson Drop: " + (Config.c.enabled ? "§aAN" : "§cAUS")), true);
+            }
+        });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (key.consumeClick()) mc.setScreen(new MenuScreen());
         });

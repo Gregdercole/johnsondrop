@@ -19,15 +19,20 @@ public class LocalPlayerMixin {
     private void johnsondrop$drop(boolean all, CallbackInfoReturnable<Boolean> cir) {
         LocalPlayer player = (LocalPlayer) (Object) this;
         ItemStack stack = player.getMainHandItem();
-        if (!Config.locked(stack)) return;
+        boolean slot = Config.c.enabled && Config.c.protect && !stack.isEmpty()
+                && Config.c.lockedSlots.contains(player.getInventory().getSelectedSlot());
+        if (!slot && !Config.locked(stack)) return;
         long now = System.currentTimeMillis();
         String id = Config.id(stack);
-        if (Config.c.pressTwice && id.equals(johnsondrop$item) && now - johnsondrop$last < 1500) {
+        if (Config.c.pressTwice && id.equals(johnsondrop$item) && now - johnsondrop$last < Config.c.window * 1000) {
             johnsondrop$item = "";
             return;
         }
         johnsondrop$item = id;
         johnsondrop$last = now;
+        if (Config.c.sound) net.minecraft.client.Minecraft.getInstance().getSoundManager().play(
+                net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                        net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS.value(), 0.7f));
         if (Config.c.message) player.displayClientMessage(Component.literal("§c" + stack.getHoverName().getString()
                 + " ist geschützt" + (Config.c.pressTwice ? " - nochmal Q zum Droppen" : "")), true);
         cir.setReturnValue(false);

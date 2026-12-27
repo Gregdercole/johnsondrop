@@ -16,7 +16,6 @@ public class HotbarMixin {
     @Inject(method = "renderSlot", at = @At("HEAD"))
     private void johnsondrop$hotbar(GuiGraphics g, int x, int y, DeltaTracker delta, Player player,
                                    ItemStack stack, int seed, CallbackInfo ci) {
-        if (Config.c.inventory && Config.highlighted(stack))
-            g.fill(x, y, x + 16, y + 16, 0xA0000000 | Config.c.color);
+        if (Config.c.hotbar && Config.highlighted(stack)) Config.slot(g, x, y);
     }
 }

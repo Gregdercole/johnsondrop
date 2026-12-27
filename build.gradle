@@ -44,3 +44,6 @@ java {
 	targetCompatibility = JavaVersion.VERSION_21
 }
 
+
+repositories { maven { url = "https://maven.terraformersmc.com/" } }
+dependencies { modCompileOnly "com.terraformersmc:modmenu:17.0.0-beta.2" }

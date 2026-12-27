@@ -13,7 +13,7 @@ public class ColorMixin {
     @Inject(method = "getTeamColor", at = @At("HEAD"), cancellable = true)
     private void johnsondrop$color(CallbackInfoReturnable<Integer> cir) {
         if ((Object) this instanceof ItemEntity item) {
-            if (Config.c.outline && Config.highlighted(item.getItem())) cir.setReturnValue(Config.c.color);
+            if (Config.c.outline && Config.highlighted(item.getItem())) cir.setReturnValue(Config.color());
         }
     }
 }
